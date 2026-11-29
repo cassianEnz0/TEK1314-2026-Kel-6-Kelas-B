@@ -64,7 +64,7 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 - Dokumentasi uji S1-S4 dan tindak lanjut A2, B3, C2, C3, C4 diringkas di `docs/blueteam/final-verification.md` dan pembaruan `docs/purple-team-log.md`.
 - Incident Report final tersedia di `docs/final/incident_report.pdf`.
-- Slide presentasi final tersedia di `docs/presentation-final/slides.pdf`.
+- Slide presentasi final tersedia di `docs/phase-3-incident/slides.pdf`.
 - Video demo 7 menit 15 detik tersedia di `docs/final/video_demo.mp4`.
 - Foto verifikasi terpilih disusun di `docs/blueteam/foto-verifikasi/`. Paket dokumentasi mentah tidak dimasukkan karena sebagian berkas memuat kredensial.
 - PIC dan catatan presentasi: [isi oleh kelompok].
