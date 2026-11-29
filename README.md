@@ -1,61 +1,25 @@
-# TEK1314-2026-Kel-6-Kelas-B
+# PBL Keamanan Siber - Kelompok 6 Kelas B
 
+Proyek TEK1314 ini menguji dan memperbaiki replika backend IoT milik kelompok dalam lab terisolasi. Data uji bersifat dummy. Fase 1 memakai Metasploitable 2 untuk membangun topologi dan baseline. Fase 2 memakai replika Supabase self-hosted pada slot target yang sama, 172.16.6.10.
 
+Kali Linux (10.6.6.10) berada di segmen attacker. Security Onion memiliki IP manajemen 192.168.6.10 dan antarmuka monitor tanpa IP. Router lab menyalin trafik ke antarmuka monitor. Detailnya ada di [topologi](docs/design/topology.png), [IP plan](docs/design/ip_plan.md), dan [deklarasi tech stack](docs/presentation-minggu9/tech_stack_declaration.md).
 
-## Skenario Proyek
+## Artefak per fase
 
-Proyek ini mensimulasikan serangan terhadap server rentan, lalu mendeteksinya lewat pemantauan jaringan.
+- Fase 1: [laporan baseline](docs/phase-1-baseline/baseline-report.md), [pedoman lab](docs/phase-1-baseline/pedoman-command.md), dan [slide Minggu 9](docs/presentation-minggu9/slides.pdf).
+- Fase 2: [rencana Red Team](docs/redteam/attack_plan.md), [rencana hardening](docs/blueteam/hardening_plan.md), [checklist hardening](docs/blueteam/hardening_checklist.md), [log Purple Team](docs/purple-team-log.md), dan [ringkasan verifikasi akhir](docs/blueteam/final-verification.md).
+- Fase 3: Incident Report final dan slide presentasi final belum tersedia dari kelompok. Video demo lokal tersimpan di `docs/final/video_demo.mp4` (7 menit 15 detik), tetapi belum memiliki tautan publik. Lihat [status artefak akhir](docs/final/README.md).
+- Kegiatan kelompok: [LOGBOOK.md](LOGBOOK.md).
 
-Lab terdiri dari tiga node yang ditempatkan di tiga segmen berbeda dan dihubungkan oleh satu router
+## Hasil utama
 
-**Alur skenario:**
+- S1: dari segmen attacker, port 22, 5432, dan 6543 berubah dari terbuka menjadi tersaring; gateway 8000 tetap terbuka.
+- S2: permintaan anonim ke dua tabel dummy berubah dari HTTP 200 menjadi HTTP 401 setelah pembatasan akses. Setelah rotasi kunci, kunci demo lama juga ditolak gateway.
+- S3: kredensial bawaan dashboard yang sebelumnya diterima ditolak HTTP 401. Uji lima kata sandi pada GoTrue tidak membuktikan adanya pembatasan laju login.
+- S4: uji singkat tidak menunjukkan gangguan layanan di kedua kondisi. Alert jaringan muncul, tetapi kontrol DoS khusus belum terverifikasi.
 
-1. Red Team memakai Kali Linux untuk scanning ke Target Node dan mencari layanan yang terbuka.
-2. Red Team mengeksploitasi layanan rentan bawaan Metasploitable 2. Trafik serangan melintas dari segmen Attacker ke segmen Target lewat router.
-3. Router melakukan mirror terhadap trafik segmen Attacker dan Target ke interface monitor Security Onion.
-4. Blue Team menganalisis alert dan log di Security Onion untuk mengenali jejak serangan.
+Hasil ini berasal dari dokumentasi uji kelompok, bukan pengujian ulang layanan saat README ini disusun. Rincian bukti, batas kesimpulan, dan pekerjaan tersisa ada di [ringkasan verifikasi akhir](docs/blueteam/final-verification.md).
 
-Metasploitable 2 dipilih karena menyediakan banyak vulnerability dan juga ringan, sehingga vm ini sangat cocok untuk laptop dengan RAM terbatas. Daftar port dan celah yang akan dieksploitasi disusun oleh Red Team.
+## Menjalankan lab
 
-Security Onion memakai dua interface. Interface manajemen (192.168.6.10) dipakai untuk mengakses web console. Interface monitor tidak diberi IP dan hanya menangkap trafik mirror, jadi tidak akan terlihat oleh attacker.
-
-Detail desain jaringan:
-
-- Topologi: [docs/design/topology.png](docs/design/topology.png)
-- Skema IP dan routing: [docs/design/ip_plan.md](docs/design/ip_plan.md)
-
-## Struktur Repository
-
-```
-docs/
-  design/              Minggu 4: topologi dan IP plan
-  phase-1-baseline/    Minggu 5 sampai 7: baseline report, bukti hardening dan logging
-  presentation-minggu9/ Minggu 9: slide (slides.pdf) dan deklarasi tech stack
-  blueteam/            Fase 2: hardening checklist, plan, dan bukti before/after
-  redteam/             Fase 2: attack plan dan bukti eksekusi serangan
-  purple-team-log.md   Fase 2: log 5 tahap Purple Team Loop per skenario
-  phase-3-incident/    Fase 3: incident response (belum dimulai)
-scripts/               Skrip untuk membangun ulang lab, hardening, dan Fase 2
-LOGBOOK.md             Catatan kegiatan per minggu
-```
-
-## Progres
-
-- Fase 1 (baseline dan hardening): [docs/phase-1-baseline/baseline-report.md](docs/phase-1-baseline/baseline-report.md)
-- Fase 2 Deklarasi Tech Stack: [docs/presentation-minggu9/tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md)
-- Fase 2 Blue Team (hardening): [docs/blueteam/hardening_checklist.md](docs/blueteam/hardening_checklist.md), [docs/blueteam/hardening_plan.md](docs/blueteam/hardening_plan.md)
-- Fase 2 Red Team (attack plan): [docs/redteam/attack_plan.md](docs/redteam/attack_plan.md)
-- Fase 2 Purple Team Loop: [docs/purple-team-log.md](docs/purple-team-log.md)
-- Pedoman command lab: [docs/phase-1-baseline/pedoman-command.md](docs/phase-1-baseline/pedoman-command.md)
-- Logbook: [LOGBOOK.md](LOGBOOK.md)
-
-> Catatan Fase 2: Target Node generik Fase 1 (Metasploitable 2) diganti replika
-> self-hosted Supabase di slot IP yang sama (172.16.6.10), karena Fase 2 menyerang
-> replika backend proyek IoT kelompok, bukan Supabase Cloud asli milik Mitra.
-
-## Menyalakan Lab
-
-Lab berjalan di KVM/libvirt. Host laptop berperan sebagai router antar segmen.
-
-1. Sekali saja: buat jaringan dari `scripts/libvirt/*.xml` dengan `virsh net-define` lalu `virsh net-autostart`, kemudian jalankan `sudo sh scripts/router-ufw.sh`.
-2. Setiap kali sebelum praktik: `sudo sh scripts/lab-up.sh` untuk memasang port mirror dan menyalakan VM.
+Definisi jaringan dan skrip lab ada di `scripts/`. `scripts/lab-up.sh` berasal dari Fase 1 dan menyalakan target Metasploitable 2. Untuk demo Fase 2, pilih VM replika Supabase sesuai [IP plan](docs/design/ip_plan.md) dan periksa status bridge serta mirror sebelum merekam. Jangan menjalankan kedua target dengan IP 172.16.6.10 secara bersamaan.

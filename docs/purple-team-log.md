@@ -58,3 +58,9 @@ Bukti before/after ada di `blueteam/evidence/`.
 
 Direncanakan dengan `hping3` ke gateway 8000, skala lab terkontrol. Dikerjakan pada
 tahap eksekusi berikutnya, dengan deteksi anomali volume SYN di Security Onion.
+
+## Pembaruan bukti akhir, 29 November 2026
+
+Dokumentasi uji tambahan mencatat alert Suricata pada kedua kondisi. S1 memunculkan signature scan PostgreSQL dan SSH; S2/S3 memunculkan signature `curl User-Agent to Dotted Quad`; S3 juga memunculkan signature Basic Auth dan Hydra. Alert `curl` bersifat umum, sehingga hasil S2 tetap harus dibaca dari respons API. Uji S4 memunculkan alert daftar blokir pada IP sumber acak, bukan bukti deteksi khusus flood.
+
+Setelah tindak lanjut, A2 efektif menolak login SSH memakai password. C2 merotasi kunci utama, C3 memperketat hak role, dan C4 mencatat koneksi DB secara lokal. Pengiriman log DB ke Security Onion, penggunaan role `app_rest` oleh PostgREST, dan pembaruan image Docker masih terbuka. Uji S3 menunjukkan penolakan kredensial dashboard lama; rate limit GoTrue belum terbukti. Uji S4 tidak menunjukkan downtime maupun mitigasi DoS khusus. Rincian dan sumber bukti ada di [verifikasi akhir](blueteam/final-verification.md). Bagian S1-S4 di atas mempertahankan catatan fase awal dan harus dibaca bersama pembaruan ini.

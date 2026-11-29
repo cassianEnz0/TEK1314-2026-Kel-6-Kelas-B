@@ -1,6 +1,6 @@
 # IP Plan
 
-Ini adalah gambaran untuk lab kami nantinya. Gambar topologinya ada di [topology.png](topology.png).
+Dokumen ini mencatat desain Fase 1. Pada Fase 2, slot Target Node 172.16.6.10 dipakai replika Supabase self-hosted berbasis Ubuntu Server. Kedua VM target tidak boleh aktif dengan IP yang sama secara bersamaan. Gambar topologinya ada di [topology.png](topology.png).
 
 ## Tabel IP Plan
 

@@ -56,3 +56,13 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 - Hardening Blue Team diterapkan dan diverifikasi: RLS, ganti kredensial default, pooler ke loopback, matikan service tak dipakai, UFW, SSH key-only, fail2ban. Dokumen di `docs/blueteam/hardening_plan.md` dan `docs/blueteam/hardening_checklist.md`, skrip di `scripts/phase-2/harden-supabase.sh`.
 - Bukti before/after (nmap, exfiltrasi, kredensial default) di `docs/blueteam/evidence/`. Hasil terverifikasi: port terbuka turun dari 4 jadi 2, exfiltrasi anon berubah jadi HTTP 401, kredensial default dashboard jadi HTTP 401.
 - PIC: [isi]
+
+## Fase 3: Laporan dan presentasi final
+
+29 November 2026:
+
+- Dokumentasi uji S1-S4 dan tindak lanjut A2, B3, C2, C3, C4 diringkas di `docs/blueteam/final-verification.md` dan pembaruan `docs/purple-team-log.md`.
+- Incident Report final dan slide presentasi final belum tersedia dari kelompok.
+- Video demo 7 menit 15 detik disimpan lokal di `docs/final/video_demo.mp4`. Tautan unlisted untuk penyerahan belum ditambahkan.
+- Foto verifikasi terpilih disusun di `docs/blueteam/foto-verifikasi/`. Paket dokumentasi mentah tidak dimasukkan karena sebagian berkas memuat kredensial.
+- PIC dan catatan presentasi: [isi oleh kelompok].

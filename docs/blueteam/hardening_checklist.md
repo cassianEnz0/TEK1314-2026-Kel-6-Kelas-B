@@ -24,7 +24,7 @@
 | # | Kontrol | Target komponen | Bukti wajib | Status |
 |---|---|---|---|---|
 | A1 | Nonaktifkan login root via SSH (`PermitRootLogin no`) | OS | screenshot `sshd_config` before/after + `ssh root@target` gagal | Selesai |
-| A2 | SSH key-based auth, disable password (`PasswordAuthentication no`) | OS | screenshot config before/after + login password ditolak | Selesai |
+| A2 | SSH key-based auth, disable password (`PasswordAuthentication no`) | OS | konfigurasi efektif `sshd -T` dan login password ditolak | Selesai setelah perbaikan 29 Nov |
 | A3 | fail2ban rate-limit login SSH | OS | `fail2ban-client status sshd` + log IP ter-ban | Selesai |
 | A4 | Ganti kredensial default dashboard Studio | Supabase Studio | `.env` before/after + login lama gagal (401) | Selesai |
 
@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | B1 | Firewall UFW whitelist: hanya gateway 8000 + SSH dari segmen mgmt; tutup selebihnya | OS | output nmap before vs after | Selesai |
 | B2 | Pooler/DB tidak bind ke 0.0.0.0, hanya loopback (`127.0.0.1`) | Supavisor/Postgres | `ss -tlnp` before/after + nmap 5432/6543 filtered | Selesai |
-| B3 | Update dan patch image Docker + paket OS | OS + containers | versi before/after (`docker images`, `apt list --upgradable`) | Sebagian |
+| B3 | Update dan patch image Docker + paket OS | OS + containers | versi before/after (`docker images`, `apt list --upgradable`) | Sebagian: OS selesai, image belum |
 | B4 | Matikan service tak dipakai (realtime, functions) | Docker Compose | `docker compose ps` before/after | Selesai |
 
 > B1 dan B2 bersama adalah bukti utama "nmap before vs after". Ingat jebakan:
@@ -54,9 +54,9 @@
 | # | Kontrol | Target komponen | Bukti wajib | Status |
 |---|---|---|---|---|
 | C1 | Aktifkan dan perketat Row Level Security pada tabel sensor dan user | PostgreSQL / PostgREST | policy SQL + test: query anon ditolak (before bocor, after 401) | Selesai |
-| C2 | Rotasi secret, tidak ada kredensial default/hardcoded | Semua service (`.env`) | `.env` before/after (nilai di-mask) + key lama invalid | Sebagian |
-| C3 | Least privilege user DB (role khusus, bukan superuser) | PostgreSQL | `\du` / GRANT before/after | Sebagian |
-| C4 | Logging aktivitas mencurigakan diteruskan ke Security Onion | Postgres + gateway | config logging + contoh log akses gagal | Sebagian |
+| C2 | Rotasi secret, tidak ada kredensial default/hardcoded | Semua service (`.env`) | bukti rotasi tanpa nilai rahasia + key lama invalid | Sebagian: secret utama selesai, cache pooler belum |
+| C3 | Least privilege user DB (role khusus, bukan superuser) | PostgreSQL | `\du` / GRANT before/after | Sebagian: role dibuat, belum dipakai PostgREST |
+| C4 | Logging aktivitas mencurigakan diteruskan ke Security Onion | Postgres + gateway | log lokal dan bukti penerimaan di SO | Sebagian: DB lokal aktif, forward belum |
 
 > C1 (RLS) adalah kontrol paling krusial untuk Supabase. Tanpa RLS, PostgREST
 > mengekspos seluruh tabel ke pemegang anon key. Ini target langsung skenario
@@ -64,17 +64,6 @@
 
 ---
 
-## Rekap pemenuhan standar Bagian VIII
+## Rekap status akhir 29 November 2026
 
-Minimal 8 kontrol, tersebar minimal 2 per kategori. Set yang dikerjakan:
-
-- A: A1, A2, A3, A4 (selesai)
-- B: B1, B2, B4 (selesai), B3 (sebagian)
-- C: C1 (selesai), C2, C3, C4 (sebagian)
-
-Total 11 kontrol, ketiga kategori terpenuhi.
-
-> Pada tahap ini yang dinilai adalah kejelasan rencana dan progres hardening.
-> Status "Sebagian" dengan bukti parsial lebih jujur daripada klaim "Selesai"
-> tanpa bukti. Yang masih "Sebagian" (rotasi secret penuh, role DB, logging ke
-> SO) dilanjutkan pada tahap eksekusi berikutnya.
+Empat kontrol A selesai. B1, B2, dan B4 selesai; B3 baru mencakup paket OS. C1 selesai; C2 dan C3 masih menyisakan pekerjaan integrasi; C4 baru aktif secara lokal. Dengan demikian, cakupan kontrol tersebar pada kategori A, B, dan C, tetapi sebagian kriteria akhir belum tuntas. Lihat [verifikasi akhir](final-verification.md) untuk bukti dan batas kesimpulan.
