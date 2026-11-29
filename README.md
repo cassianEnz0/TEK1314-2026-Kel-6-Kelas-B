@@ -11,7 +11,17 @@ Kali Linux (10.6.6.10) berada di segmen attacker. Security Onion memiliki IP man
 - Fase 3: [Incident Report final](docs/phase-3-incident/incident_report.pdf), [slide presentasi final](docs/phase-3-incident/slides.pdf), dan [video demo](docs/final/video_demo.mp4). Lihat [struktur artefak Fase 3](docs/phase-3-incident/README.md).
 - Kegiatan kelompok: [LOGBOOK.md](LOGBOOK.md).
 
-## Hasil utama
+## Pembagian peran
+
+- Mirza Zahran Rafif Yanuardi: Red Team.
+- Kevin Dwira Al Fathan: Red Team.
+- Razan Fajar Raspati: Lead Analyst.
+- Duta Adithya Dewa: Blue Team.
+
+Bukti kondisi awal Red Team ada di [docs/redteam/evidence](docs/redteam/evidence).
+Bukti hardening dan verifikasi Blue Team ada di [docs/blueteam/evidence](docs/blueteam/evidence).
+
+## Ringkasan akhir proyek
 
 - S1: dari segmen attacker, port 22, 5432, dan 6543 berubah dari terbuka menjadi tersaring; gateway 8000 tetap terbuka.
 - S2: permintaan anonim ke dua tabel dummy berubah dari HTTP 200 menjadi HTTP 401 setelah pembatasan akses. Setelah rotasi kunci, kunci demo lama juga ditolak gateway.
