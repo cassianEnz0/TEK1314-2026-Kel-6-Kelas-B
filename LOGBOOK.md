@@ -4,11 +4,12 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 ## Anggota dan Peran
 
-| Nama   | NIM    | Peran                         |
-|--------|--------|-------------------------------|
-| [isi]  | [isi]  | Lead Analyst                  |
-| [isi]  | [isi]  | Red Team                      |
-| [isi]  | [isi]  | Blue Team                     |
+| Nama | NIM | Peran |
+|---|---|---|
+| Mirza Zahran Rafif Yanuardi | J0404241085 | Blue Team |
+| Duta Adithya Dewa | J0404241115 | Blue Team |
+| Kevin Dwira Al Fathan | J0404241164 | Blue Team |
+| Razan Fajar Raspati | J0404241175 | Lead Analyst |
 
 ## Minggu 1 sampai 2: Persiapan Tools
 
