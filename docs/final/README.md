@@ -1,5 +1,15 @@
-# Status artefak final
+# Artefak final Fase 3
 
-Incident Report dan slide presentasi final belum tersedia dari kelompok. Jangan anggap folder ini sebagai bukti kedua artefak tersebut sudah selesai.
+- [Incident Report final](incident_report.pdf), 28 halaman, format PDF.
+- [Slide presentasi final](../presentation-final/slides.pdf), 7 halaman, format PDF.
+- [Video demo](video_demo.mp4), durasi 7 menit 15 detik, format MP4.
 
-Video demo 7 menit 15 detik tersimpan lokal sebagai `video_demo.mp4`. Berkas video dikecualikan dari Git lokal karena ukurannya besar dan perlu ditinjau sebelum dibagikan. Tautan unlisted untuk README belum tersedia.
+Seluruh pengujian menggunakan replika Supabase self-hosted dan data dummy.
+Targetnya adalah 172.16.6.10, bukan Supabase Cloud milik Mitra.
+
+Pembagian peran:
+
+- Mirza Zahran Rafif Yanuardi: Red Team.
+- Kevin Dwira Al Fathan: Red Team.
+- Razan Fajar Raspati: Lead Analyst.
+- Duta Adithya Dewa: Blue Team.

@@ -6,9 +6,9 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 | Nama | NIM | Peran |
 |---|---|---|
-| Mirza Zahran Rafif Yanuardi | J0404241085 | Blue Team |
+| Mirza Zahran Rafif Yanuardi | J0404241085 | Red Team |
 | Duta Adithya Dewa | J0404241115 | Blue Team |
-| Kevin Dwira Al Fathan | J0404241164 | Blue Team |
+| Kevin Dwira Al Fathan | J0404241164 | Red Team |
 | Razan Fajar Raspati | J0404241175 | Lead Analyst |
 
 ## Minggu 1 sampai 2: Persiapan Tools
@@ -60,10 +60,11 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 ## Fase 3: Laporan dan presentasi final
 
-29 November 2026:
+30 November 2026:
 
 - Dokumentasi uji S1-S4 dan tindak lanjut A2, B3, C2, C3, C4 diringkas di `docs/blueteam/final-verification.md` dan pembaruan `docs/purple-team-log.md`.
-- Incident Report final dan slide presentasi final belum tersedia dari kelompok.
-- Video demo 7 menit 15 detik disimpan lokal di `docs/final/video_demo.mp4`. Tautan unlisted untuk penyerahan belum ditambahkan.
+- Incident Report final tersedia di `docs/final/incident_report.pdf`.
+- Slide presentasi final tersedia di `docs/presentation-final/slides.pdf`.
+- Video demo 7 menit 15 detik tersedia di `docs/final/video_demo.mp4`.
 - Foto verifikasi terpilih disusun di `docs/blueteam/foto-verifikasi/`. Paket dokumentasi mentah tidak dimasukkan karena sebagian berkas memuat kredensial.
 - PIC dan catatan presentasi: [isi oleh kelompok].
