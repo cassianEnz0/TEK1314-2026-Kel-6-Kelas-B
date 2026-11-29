@@ -8,14 +8,14 @@
 #   3. ICMP nyata dari Kali (10.6.6.10) ke Target (172.16.6.10) benar-benar
 #      tiba di NIC monitor Security Onion (virbr-kel6x), ditangkap langsung
 #      di sana. Ping dipicu di dalam Kali lewat qemu-guest-agent, tanpa SSH.
-# Bukti baru disimpan ke docs/phase-1-baseline/assets/ dengan nama ...-verifikasi.
+# Bukti baru disimpan ke docs/blueteam/evidence/ dengan nama ...-verifikasi.
 #
 # Setelah skrip selesai, bagian Security Onion (apakah SOC ikut merekam)
 # diverifikasi terpisah, lihat petunjuk yang dicetak di akhir.
 set -u
 
 REPO="/home/barbaduk/Documents/CyberSecurity/Matkul-Cybersecurity"
-AST="$REPO/docs/phase-1-baseline/assets"
+AST="$REPO/docs/blueteam/evidence"
 V="virsh -c qemu:///system"
 MON=virbr-kel6x
 

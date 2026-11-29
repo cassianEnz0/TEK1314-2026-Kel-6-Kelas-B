@@ -26,7 +26,7 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 ## Minggu 5: Logging Check
 
 - [isi: tanggal dan kegiatan logging check Minggu 5 kalau sudah dilakukan saat itu]
-- 28 September 2026: logging check diulang di topologi final. Ping dari Kali (10.6.6.10) ke target (172.16.6.10) terekam di Security Onion. Bukti di `docs/phase-1-baseline/assets/`.
+- 28 September 2026: logging check diulang di topologi final. Ping dari Kali (10.6.6.10) ke target (172.16.6.10) terekam di Security Onion. Bukti monitoring tersimpan di `docs/blueteam/evidence/`.
 - PIC: [isi]
 
 ## Minggu 6: Implementasi Lab dan Hardening
@@ -43,7 +43,7 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 ## Minggu 7: Demo Progres Fase 1
 
-- `docs/phase-1-baseline/baseline-report.md` selesai, struktur folder repository disesuaikan dengan panduan.
+- Baseline Fase 1 selesai dan dirangkum dalam dokumentasi desain serta slide Minggu 9.
 - Demo: [isi tanggal dan catatan dari dosen]
 - PIC: [isi]
 
@@ -64,7 +64,7 @@ Catatan kegiatan proyek PBL TEK1314 Keamanan Siber. Entri terbaru di bawah. Bagi
 
 - Dokumentasi uji S1-S4 dan tindak lanjut A2, B3, C2, C3, C4 diringkas di `docs/blueteam/final-verification.md` dan pembaruan `docs/purple-team-log.md`.
 - Incident Report final tersedia di `docs/final/incident_report.pdf`.
-- Slide presentasi final tersedia di `docs/phase-3-incident/slides.pdf`.
+- Slide presentasi final tersedia di `docs/final/slides.pdf`.
 - Video demo 7 menit 15 detik tersedia di `docs/final/video_demo.mp4`.
 - Foto verifikasi terpilih disusun di `docs/blueteam/foto-verifikasi/`. Paket dokumentasi mentah tidak dimasukkan karena sebagian berkas memuat kredensial.
 - PIC dan catatan presentasi: [isi oleh kelompok].

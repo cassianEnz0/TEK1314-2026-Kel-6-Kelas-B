@@ -6,9 +6,9 @@ Kali Linux (10.6.6.10) berada di segmen attacker. Security Onion memiliki IP man
 
 ## Artefak per fase
 
-- Fase 1: [laporan baseline](docs/phase-1-baseline/baseline-report.md), [pedoman lab](docs/phase-1-baseline/pedoman-command.md), dan [slide Minggu 9](docs/presentation-minggu9/slides.pdf).
+- Fase 1: [topologi](docs/design/topology.png), [IP plan](docs/design/ip_plan.md), dan [slide Minggu 9](docs/presentation-minggu9/slides.pdf).
 - Fase 2: [rencana Red Team](docs/redteam/attack_plan.md), [rencana hardening](docs/blueteam/hardening_plan.md), [checklist hardening](docs/blueteam/hardening_checklist.md), [log Purple Team](docs/purple-team-log.md), dan [ringkasan verifikasi akhir](docs/blueteam/final-verification.md).
-- Fase 3: [Incident Report final](docs/phase-3-incident/incident_report.pdf), [slide presentasi final](docs/phase-3-incident/slides.pdf), dan [video demo](docs/final/video_demo.mp4). Lihat [struktur artefak Fase 3](docs/phase-3-incident/README.md).
+- Fase 3: [Incident Report final](docs/final/incident_report.pdf), [slide presentasi final](docs/final/slides.pdf), dan [video demo](docs/final/video_demo.mp4). Lihat [artefak final](docs/final/README.md).
 - Kegiatan kelompok: [LOGBOOK.md](LOGBOOK.md).
 
 ## Pembagian peran

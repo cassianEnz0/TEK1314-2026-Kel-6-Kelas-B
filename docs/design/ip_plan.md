@@ -84,7 +84,7 @@ Lab akhirnya dibangun di KVM/libvirt pada satu laptop. Router Cisco di diagram d
 
 Mirror dibuat di level hypervisor dengan `tc` (qdisc `clsact` dan aksi `mirred`) pada `virbr-kel6a` dan `virbr-kel6t`, dua arah, dengan tujuan `virbr-kel6x`. Skripnya ada di [scripts/lab-up.sh](../../scripts/lab-up.sh). Karena paket Attacker ke Target melewati kedua bridge sumber, Security Onion menerima setiap paket dua kali, sama seperti SPAN pada dua port di switch fisik.
 
-Hostname Target Node diganti `SRV-WEB-KEL06B` mengikuti format panduan Fase 1. Detail hardening ada di [baseline-report.md](../phase-1-baseline/baseline-report.md).
+Hostname Target Node diganti `SRV-WEB-KEL06B` mengikuti format panduan Fase 1. Detail hardening ada di [hardening_plan.md](../blueteam/hardening_plan.md).
 
 ## Kebutuhan Minimum Security Onion
 
