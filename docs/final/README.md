@@ -1,7 +1,7 @@
 # Artefak final Fase 3
 
-- [Incident Report final](incident_report.pdf), 28 halaman, format PDF.
-- [Slide presentasi final](../presentation-final/slides.pdf), 7 halaman, format PDF.
+- [Incident Report final](../phase-3-incident/incident_report.pdf), 28 halaman, format PDF.
+- [Slide presentasi final](../phase-3-incident/slides.pdf), 11 slide, format PDF.
 - [Video demo](video_demo.mp4), durasi 7 menit 15 detik, format MP4.
 
 Seluruh pengujian menggunakan replika Supabase self-hosted dan data dummy.
